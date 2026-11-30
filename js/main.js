@@ -154,7 +154,7 @@ function goToday(){const ymd=markToday();let el=todayEl;
 $('todayBtn').addEventListener('click',goToday);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // auto-jump during the trip (China date)
-if(todayEl&&!location.hash)setTimeout(()=>todayEl.scrollIntoView({block:'start'}),350);
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el){if('open' in el)el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),350);}}else if(todayEl)setTimeout(()=>todayEl.scrollIntoView({block:'start'}),350);
 // ---- reveal ----
 if(rm||!('IntersectionObserver' in window))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e));}
